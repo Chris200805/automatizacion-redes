@@ -82,15 +82,15 @@ El programa automatiza las siguientes tareas:
 
 **Script**
 
-![Script de la topología 1](topologia-1/02-codigo.png)
+![Script de la topología 1](topologia-1/topologia-1/02-codigo.png)
 
 **Código ejecutado**
 
-![Ejecucion del código](topologia-1/03-ejecucion.png)
+![Ejecucion del código](topologia-1/topologia-1/03-ejecucion.png)
 
 **Prueba de conectividad entre routers**
 
-![Ping entre ellos](topologia-1/04-conexion.png)
+![Ping entre ellos](topologia-1/topologia-1/04-conexion.png)
 
 ### Resultado
 
@@ -135,15 +135,15 @@ ping 192.168.20.1
 
 **Topología construida en GNS3**
 
-![Topología 2 en GNS3](topologia-2/01-topologia.png)
+![Topología 2 en GNS3](topologia-2/topologia-2/01-topologia.png)
 
 **Script**
 
-![Script](topologia-2/02-script.png)
+![Script](topologia-2/topologia-2/02-script.png)
 
 **Ejecución del script**
 
-![Ejecución del script de la topología 2](topologia-2/03-ejecucion.png)
+![Ejecución del script de la topología 2](topologia-2/topologia-2/03-ejecucion.png)
 
 ### Resultado
 
@@ -196,15 +196,15 @@ ping 192.168.30.10
 
 **Topología construida en GNS3**
 
-![Topología 3 en GNS3](topologia-3/01-topologia.png)
+![Topología 3 en GNS3](topologia-3/topologia-3/01-topologia.png)
 
 **Script**
 
-![Ejecución del script de la topología 3](topologia-3/02-script.png)
+![Ejecución del script de la topología 3](topologia-3/topologia-3/02-script.png)
 
 **Ejecución del script**
 
-![Ejecución del script de la topología 3](topologia-3/03-ejecucion.png)
+![Ejecución del script de la topología 3](topologia-3/topologia-3/03-ejecucion.png)
 
 
 ### Resultado
