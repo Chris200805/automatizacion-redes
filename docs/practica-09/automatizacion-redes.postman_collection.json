@@ -1,0 +1,450 @@
+{
+  "info": {
+    "name": "Proyecto Integrador - Automatización de Redes",
+    "description": "Práctica 11-12. Ejecutar con Flask activo en localhost y los tres dispositivos originales. Ejecutar las solicitudes de CRUD en orden: el POST guarda el identificador asignado para actualizar y eliminar únicamente el registro de prueba. Los casos 400, 404 y 405 son pruebas negativas con resultados esperados.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Consultar dispositivos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"La respuesta es una lista\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/dispositivos",
+        "description": ""
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Consultar dispositivo existente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/dispositivos/1",
+        "description": ""
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Registrar dispositivo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.collectionVariables.unset(\"id_prueba\");",
+              "if (pm.response.code === 201) {",
+              "    const id = pm.response.json().dispositivo.id;",
+              "    pm.collectionVariables.set(\"id_prueba\", String(id));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/dispositivos",
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"MikroTik-R4-Prueba\",\n    \"tipo\": \"Router\",\n    \"ip\": \"192.168.56.14\",\n    \"estado\": \"Activo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Actualizar dispositivo",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id = pm.collectionVariables.get(\"id_prueba\");",
+              "if (!id || !/^\\d+$/.test(String(id))) {",
+              "    throw new Error(\"Ejecuta primero la solicitud POST de registro.\");",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/dispositivos/{{id_prueba}}",
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"MikroTik-R4-Prueba\",\n    \"tipo\": \"Router\",\n    \"ip\": \"192.168.56.14\",\n    \"estado\": \"Inactivo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Verificar actualizacion",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id = pm.collectionVariables.get(\"id_prueba\");",
+              "if (!id || !/^\\d+$/.test(String(id))) {",
+              "    throw new Error(\"Ejecuta primero la solicitud POST de registro.\");",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Estado actualizado a Inactivo\", function () {",
+              "    pm.expect(pm.response.json().estado).to.eql(\"Inactivo\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/dispositivos/{{id_prueba}}",
+        "description": ""
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Eliminar dispositivo de prueba",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id = pm.collectionVariables.get(\"id_prueba\");",
+              "if (!id || !/^\\d+$/.test(String(id))) {",
+              "    throw new Error(\"Ejecuta primero la solicitud POST de registro.\");",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/dispositivos/{{id_prueba}}",
+        "description": ""
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Verificar eliminacion",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id = pm.collectionVariables.get(\"id_prueba\");",
+              "if (!id || !/^\\d+$/.test(String(id))) {",
+              "    throw new Error(\"Ejecuta primero la solicitud POST de registro.\");",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"Respuesta de error JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});",
+              "pm.collectionVariables.unset(\"id_prueba\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/dispositivos/{{id_prueba}}",
+        "description": ""
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Consultar dispositivo inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"Respuesta de error JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/dispositivos/99",
+        "description": ""
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Registrar datos incompletos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test(\"Respuesta de error JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/dispositivos",
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Router-Prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Enviar JSON invalido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test(\"Respuesta de error JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/dispositivos",
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Router-Prueba\"",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Actualizar dispositivo inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"Respuesta de error JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/dispositivos/99",
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"Router-Prueba\",\n    \"tipo\": \"Router\",\n    \"ip\": \"192.168.56.99\",\n    \"estado\": \"Activo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Metodo HTTP no permitido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 405\", function () {",
+              "    pm.response.to.have.status(405);",
+              "});",
+              "pm.test(\"Respuesta de error JSON\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{base_url}}/api/dispositivos",
+        "description": ""
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000",
+      "type": "string"
+    },
+    {
+      "key": "id_prueba",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

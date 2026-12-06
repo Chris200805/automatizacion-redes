@@ -140,6 +140,27 @@ def eliminar_dispositivo(id):
         "mensaje": "Dispositivo eliminado correctamente"
     }), 200
 
+@app.before_request
+def comprobar_json():
+    if request.method in ("POST", "PUT") and request.url_rule is not None:
+        datos = request.get_json(silent=True)
+
+        if not isinstance(datos, dict):
+            return jsonify({
+                "error": "JSON invalido",
+                "mensaje": "El cuerpo debe contener un objeto JSON valido"
+            }), 400
+
+
+@app.errorhandler(405)
+def metodo_no_permitido(error):
+    respuesta = jsonify({
+        "error": "Metodo no permitido",
+        "mensaje": "El metodo HTTP no esta permitido en este endpoint"
+    })
+    respuesta.status_code = 405
+    respuesta.headers["Allow"] = ", ".join(error.valid_methods or [])
+    return respuesta
 
 if __name__ == "__main__":
     app.run(
