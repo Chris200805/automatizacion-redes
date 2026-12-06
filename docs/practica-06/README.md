@@ -78,7 +78,7 @@ El programa automatiza las siguientes tareas:
 
 **Topología construida en GNS3**
 
-![Topología 1 en GNS3](practica-6/topologia-1/01-topologia.png)
+![Topología 1 en GNS3](topologia-1/topologia-1/01-topologia.png)
 
 **Script**
 
