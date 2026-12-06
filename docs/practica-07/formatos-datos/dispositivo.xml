@@ -1,0 +1,7 @@
+<dispositivo>
+    <id>1</id>
+    <nombre>MikroTik-R1</nombre>
+    <tipo>Router</tipo>
+    <ip>192.168.56.11</ip>
+    <estado>No verificado</estado>
+</dispositivo>

@@ -1,0 +1,24 @@
+
+[
+    {
+        "id": 1,
+        "nombre": "MikroTik-R1",
+        "tipo": "Router",
+        "ip": "192.168.56.11",
+        "estado": "No verificado"
+    },
+    {
+        "id": 2,
+        "nombre": "MikroTik-R2",
+        "tipo": "Router",
+        "ip": "192.168.56.12",
+        "estado": "No verificado"
+    },
+    {
+        "id": 3,
+        "nombre": "MikroTik-R3",
+        "tipo": "Router",
+        "ip": "192.168.56.13",
+        "estado": "No verificado"
+    }
+]
